@@ -21,6 +21,8 @@
 ## Table of Contents
 - [General Tools & Frameworks](#general_tools)
   - [2026](#tools-2026)
+| [datakeel](https://github.com/chaw1/datakeel) | — | Tool | Python | Local-first workbench for auditable AI datasets, traceable business metrics, and human-approved MCP agents. | [GitHub](https://github.com/chaw1/datakeel) |
+| [npcpy](https://github.com/NPC-Worldwide/npcpy) | — | Tool | Python | The python library for research and development in NLP, multimodal LLMs, Agents, ML, Knowledge Graphs, and more. | [GitHub](https://github.com/NPC-Worldwide/npcpy) |
   - [2025](#tools-2025)
   - [2024](#tools-2024)
 - [Training & Fine-tuning Tools](#training)
