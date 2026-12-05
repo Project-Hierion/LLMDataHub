@@ -17,3 +17,6 @@ repo-maintenance-automation/logs/
 # --- keep the skip-list readable even though logs/ is ignored (it lives
 #     in logs/ but IS deliberate state) ---
 !repo-maintenance-automation/logs/rejected_candidates.txt
+
+# --- deploy keys (session 2026-12-05): never track ---
+.ssh-keys/
