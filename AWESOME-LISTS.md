@@ -113,7 +113,25 @@
 
 ## <div id="tools">Tool Lists 🔧</div>
 
-*No tool lists currently listed. Contribute one by opening a PR.*
+<details>
+  <summary><strong>QAInsights/awesome-ai-tools</strong> — 38★</summary>
+
+  **Description:** A curated, categorized reference of AI-powered coding tools — full IDEs, editor extensions, terminal agents, and automation.
+
+  **Link:** [https://github.com/QAInsights/awesome-ai-tools](https://github.com/QAInsights/awesome-ai-tools)
+
+  **Added:** (auto-harvest 22, relocated from tools)
+</details>
+
+<details>
+  <summary><strong>Gloriaameng/Awesome-Agent-Harness</strong> — 462★</summary>
+
+  **Description:** The first survey dedicated to LLM agent harnesses — 168 references, 34 evidence-coded systems, and 30 evaluation entries.
+
+  **Link:** [https://github.com/Gloriaameng/Awesome-Agent-Harness](https://github.com/Gloriaameng/Awesome-Agent-Harness)
+
+  **Added:** (auto-harvest 22, relocated from tools)
+</details>
 
 ---
 

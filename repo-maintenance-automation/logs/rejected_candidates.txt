@@ -56,3 +56,9 @@ siliconjungle/shapeshift-labs-ink-studio # rejected by review: graphics/Gaussian
 libredb/libredb-studio # rejected by review: database GUI, not LLM-related [harvest-19]
 reacher-z/Awesome-CUA # relocated to AWESOME-LISTS.md, not a paper [harvest-19]
 reacher-z/Awesome-REA # relocated to AWESOME-LISTS.md, not a paper [harvest-19]
+# === harvest-22 curation (2026-12-10) ===
+ultralytics/skills # rejected by review: YOLO agent skills, off-theme [harvest-22]
+tractorjuice/arc-kit # rejected by review: enterprise arch governance, not LLM resource [harvest-22]
+busabase/busabase # rejected by review: agent DB workspace, off-theme [harvest-22]
+ciotamarno1971/kelvara-light # rejected by review: Blender lighting addon, not LLM [harvest-22]
+veymasriahrad1987/tweenery-anim # rejected by review: Blender animation addon, not LLM [harvest-22]
