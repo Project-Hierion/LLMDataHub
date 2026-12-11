@@ -46,6 +46,9 @@
 | [omnimux-client](https://github.com/omnimux-ai/omnimux-client) | — | Tool | JavaScript | OmniMux — Local AI content commerce workbench for product videos, ads, and creator workflows. Built-in product & asse... | [GitHub](https://github.com/omnimux-ai/omnimux-client) |
 | [Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) | — | Tool | Python | ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML research: cross-model review lo... | [GitHub](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) |
 | [IHUI-AI](https://github.com/IHUI-INF-AI/IHUI-AI) | — | Tool | TypeScript | Eight-platform full-stack AI operating system - unifies 176 LLMs via LangGraph + MCP + A2A. Multi-tenant RLS over 340... | [GitHub](https://github.com/IHUI-INF-AI/IHUI-AI) |
+| [three.ws](https://github.com/nirholas/three.ws) | — | Tool | JavaScript | Give your AI agent a 3D body: rigged GLB avatars from text or a photo, an LLM brain, a Solana wallet, a one-tag embed. | [GitHub](https://github.com/nirholas/three.ws) |
+| [ratel](https://github.com/ratel-ai/ratel) | — | Tool | TypeScript | The continuous improvement layer for AI agents. Ratel reads every run, finds what breaks, and comes to you with the f... | [GitHub](https://github.com/ratel-ai/ratel) |
+| [paperclip](https://github.com/paperclipai/paperclip) | — | Tool | TypeScript | The open-source app everyone uses to manage agents at work | [GitHub](https://github.com/paperclipai/paperclip) |
 
 ### <div id="tools-2025">2025</div>
 | [AcademiaSD_LoRAlab-TrainerStudio](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio) | — | Tool | Python | Train LoRAs for Qwen-Image 2.1, FLUX.2 Klein 9B, FLUX.3 Image Klein, Krea 2, Z-Image, MOSS-Image, ERNIE-Image, Ideogr... |
