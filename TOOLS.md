@@ -49,6 +49,9 @@
 | [three.ws](https://github.com/nirholas/three.ws) | — | Tool | JavaScript | Give your AI agent a 3D body: rigged GLB avatars from text or a photo, an LLM brain, a Solana wallet, a one-tag embed. | [GitHub](https://github.com/nirholas/three.ws) |
 | [ratel](https://github.com/ratel-ai/ratel) | — | Tool | TypeScript | The continuous improvement layer for AI agents. Ratel reads every run, finds what breaks, and comes to you with the f... | [GitHub](https://github.com/ratel-ai/ratel) |
 | [paperclip](https://github.com/paperclipai/paperclip) | — | Tool | TypeScript | The open-source app everyone uses to manage agents at work | [GitHub](https://github.com/paperclipai/paperclip) |
+| [claude-codex-settings](https://github.com/fcakyon/claude-codex-settings) | — | Tool | JavaScript | Battle-tested Claude Code, OpenAI Codex, Cursor configs, plugins, hooks and agents with Kimi, MiniMax and GLM API sup... | [GitHub](https://github.com/fcakyon/claude-codex-settings) |
+| [future-agi](https://github.com/future-agi/future-agi) | — | Tool | Python | Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Ev... | [GitHub](https://github.com/future-agi/future-agi) |
+| [bifrost](https://github.com/maximhq/bifrost) | — | Tool | Go | Open-source, high-performance AI gateway that works as your LLM gateway, MCP gateway and agent gateway. One OpenAI-co... | [GitHub](https://github.com/maximhq/bifrost) |
 
 ### <div id="tools-2025">2025</div>
 | [AcademiaSD_LoRAlab-TrainerStudio](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio) | — | Tool | Python | Train LoRAs for Qwen-Image 2.1, FLUX.2 Klein 9B, FLUX.3 Image Klein, Krea 2, Z-Image, MOSS-Image, ERNIE-Image, Ideogr... |
