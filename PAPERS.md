@@ -37,6 +37,9 @@
 | Paper title | Authors | Venue | Code Link | Dataset Link | Description |
 |---|---|---|---|---|---|
 | [open-unlearning](https://github.com/locuslab/open-unlearning) | — | — | https://github.com/locuslab/open-unlearning | — | [NeurIPS 2025] The one-stop repository for LLM unlearning |
+| [paper-reading-skill](https://github.com/xiaofengShi/paper-reading-skill) | — | — | https://github.com/xiaofengShi/paper-reading-skill | — | Agent skill for visual, source-grounded paper reading: one standalone HTML atlas of methods, equations, and experiments. |
+| [P-Accept](https://github.com/mikutyan4/P-Accept) | — | — | https://github.com/mikutyan4/P-Accept | — | Calibrated paper acceptance probability & positioning for top AI conferences (ICLR, NeurIPS, ICML) with zero-shot tra... |
+| [InferenceX](https://github.com/SemiAnalysisAI/InferenceX) | — | — | https://github.com/SemiAnalysisAI/InferenceX | — | Open Source AI Accelerator Research Platform Standard / 开源推理研究平台 |
 
 | *No papers currently listed.* | | | | | |
 
