@@ -79,7 +79,7 @@ This project is part of the [Project Hierion](https://github.com/Project-Hierion
 ---
 
 **Project Hierion maintainers:**
-- [project-hierion@proton.me](mailto:project-hierion@proton.me)
+- [hierion@project-hierion.org](mailto:hierion@project-hierion.org)
 - **ORCID:** [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--8877--2731-A6CE39?style=flat&logo=orcid&logoColor=white)](https://orcid.org/0009-0000-8877-2731)
 
 *Our work is open, traceable, and part of the scientific record.*

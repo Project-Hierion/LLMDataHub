@@ -587,7 +587,7 @@ To contact the original authors or contribute to the original project:
   [Junhao Zhao](zhaol9555@gmail.com) 📧 <br/>
   Advised by [Prof. Wanyun Cui](https://cuiwanyun.github.io/) [![](https://img.shields.io/badge/GitHub.io-@cuiwanyun-green.svg)](https://cuiwanyun.github.io/)
 
-To inquire about this maintained fork, or Project Hierion: [project-hierion@proton.me](mailto:project-hierion@proton.me)
+To inquire about this maintained fork, or Project Hierion: [hierion@project-hierion.org](mailto:hierion@project-hierion.org)
 
 ---
 
