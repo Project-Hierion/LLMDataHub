@@ -2,7 +2,7 @@
 """
 File: classifier.py
 Tool: LLMDataHub Harvester — Resource Classifier
-Version: 1.2.0
+Version: 1.3.0
 System: Project Hierion / repo-maintenance-automation
 Status: ACTIVE
 License: AGPLv3 with Commons Clause
@@ -12,21 +12,49 @@ Purpose: Classifies harvested repos as Dataset, Model, Paper, or Tool.
          listed in any archive page.
 
 Version History:
-  1.0.2 — initial stricter dataset filtering
-  1.1.0 — 2026-10-09 — added persistent rejected_candidates.txt skip-list,
-                       expanded dedup to scan all archive pages
-  1.1.1 — 2026-10-09 — anchored file paths to repo root so loads work
-                       regardless of cwd
-  1.1.2 — 2026-10-09 — report output now writes to the automation logs
-                       dir (repo-maintenance-automation/logs/)
-  1.2.0 — 2026-11-22 — dead-code purge: removed standalone main()
-                       (duplicate pipeline); harvest.py is the single
-                       entry point. No classification logic changed.
-  1.1.3 — 2026-10-09 — noise and corporate buckets no longer listed in
-                       the report. They're counted but not shown. Drops
-                       ~130 lines of clutter per harvest. The skip-list
-                       is still the way to remember things that score
-                       high but should never be added.
+  1.0.2  initial stricter dataset filtering
+  1.1.0  2026-10-09 added persistent rejected_candidates.txt skip-list,
+                     expanded dedup to scan all archive pages
+  1.1.1  2026-10-09 anchored file paths to repo root so loads work
+                     regardless of cwd
+  1.1.2  2026-10-09 report output now writes to the automation logs
+                     dir (repo-maintenance-automation/logs/)
+  1.2.0  2026-11-22 dead-code purge: removed standalone main()
+                     (duplicate pipeline); harvest.py is the single
+                     entry point. No classification logic changed.
+  1.1.3  2026-10-09 noise and corporate buckets no longer listed in
+                     the report. They are counted but not shown. Drops
+                     ~130 lines of clutter per harvest. The skip-list
+                     is still the way to remember things that score
+                     high but should never be added.
+  1.3.0  2026-12-21 TOOL-bucket tuning (long-standing backlog):
+                     - relevance gate: a tool must show at least one
+                       LLM/ML-adjacent signal in name/description/topics
+                       before the tool bucket can win. Ends the
+                       junk-drawer era where any repo with "platform" +
+                       "agent" scored 1.2+ regardless of relevance
+                       (megalinter/linter, franken_node/JS runtime,
+                       skill-of-skills/catalogue, dbx/DB client,
+                       ehr-risk-framework/clinical stats).
+                     - generic keyword de-weighting: broad words
+                       (platform, framework, sdk, api, cli, dashboard,
+                       pipeline, workflow, ...) score 0.1 each instead
+                       of 0.3; task-specific LLM words (inference,
+                       serving, quantization, fine-tuning, evaluation,
+                       embedding, agent, prompt, llm, ...) score 0.3.
+                     - model/tool tie-break: a serving/inference tool
+                       describing LLMs ("serving framework for large
+                       language models") no longer loses the model
+                       bucket to a model-keyword pile-up; the tool
+                       bucket gets a relevance boost when strong tool
+                       signals are present.
+                     - tool threshold: a gated tool only needs 0.3
+                       (the general 0.75 bar is for datasets/models/
+                       papers); one task-specific word after the
+                       gate is enough evidence for the TOOLS archive.
+                     Scoring for dataset/model/paper is unchanged
+                     except that the tool bucket can no longer win
+                     without the relevance gate.
 """
 
 import re
@@ -108,12 +136,46 @@ PAPER_KEYWORDS = [
 ]
 
 # === TOOL INDICATORS ===
-TOOL_KEYWORDS = [
+# Two tiers. Generic words describe *any* software project and get a
+# small weight (0.1). Task-specific words only make sense in an
+# LLM/ML-tooling context and get the full 0.3.
+TOOL_KEYWORDS_GENERIC = [
     "framework", "toolkit", "library", "sdk", "api", "cli",
     "dashboard", "platform", "pipeline", "workflow", "orchestrator",
-    "agent", "skills", "plugin", "extension", "harness",
-    "studio", "lab", "trainer", "evaluator", "deployer", "server",
-    "inference", "serving", "quantization", "compression"
+    "plugin", "extension", "harness", "studio", "lab", "server",
+    "deployer", "compression",
+]
+
+TOOL_KEYWORDS_SPECIFIC = [
+    "agent", "skills", "trainer", "evaluator", "inference", "serving",
+    "quantization", "fine-tuning", "embedding", "embedding-model",
+    "prompt", "prompt-engineering", "llm", "llm-evaluation", "tokenizer",
+    "vector", "rag", "retrieval", "eval", "benchmark", "training",
+    "deployment", "serving-framework", "inference-engine", "model-serving",
+    "lora", "qlora", "sft", "rlhf", "dpo", "quantization-aware",
+]
+
+# Back-compat alias: the old flat list.
+TOOL_KEYWORDS = TOOL_KEYWORDS_GENERIC + TOOL_KEYWORDS_SPECIFIC
+
+# === LLM / ML RELEVANCE SIGNAL (the gate) ===
+# A candidate for the tool bucket must mention at least one of these
+# somewhere in name / full_name / description / topics. Without a
+# gate the tool bucket is a junk drawer: any repo with "platform" +
+# "agent" scores 1.2+ whether or not it has anything to do with LLMs.
+RELEVANCE_SIGNALS = [
+    "llm", "large language model", "language model", "transformer",
+    "gpt", "claude", "gemini", "llama", "mistral", "qwen", "deepseek",
+    "ai ", " ai", "artificial intelligence", "machine learning", "ml",
+    "deep learning", "neural", "model", "inference", "fine-tune",
+    "fine-tuning", "finetune", "training", "embedding", "vector",
+    "prompt", "rag", "retrieval", "tokenizer", "quantization", "quantized",
+    "dataset", "corpus", "agent", "copilot", "chatbot",
+    "ai agent", "ai coding", "mcp", "model context protocol",
+    "serving", "sft", "rlhf", "dpo", "lora", "qlora", "gguf", "onnx",
+    "openai-compatible", "openai compatible", "vllm", "eval",
+    "benchmark", "evaluation", "hallucinat", "instruct-tune",
+    "instruction", "vision-language", "vlm", "multimodal",
 ]
 
 # === STRONG NOISE INDICATORS ===
@@ -139,6 +201,12 @@ REJECTED_LOG = "logs/rejected_candidates.txt"
 # Buckets that get listed in the report. Everything else is counted
 # but hidden — see generate_classification_report().
 REPORTABLE_BUCKETS = ["dataset", "model", "paper", "tool"]
+
+
+def _has_relevance_signal(combined: str) -> bool:
+    """True if the candidate shows any LLM/ML-adjacent signal at all."""
+    return any(sig in combined for sig in RELEVANCE_SIGNALS)
+
 
 def classify_repo(repo: Dict) -> Tuple[str, float]:
     name = repo.get("name", "") or ""
@@ -182,10 +250,19 @@ def classify_repo(repo: Dict) -> Tuple[str, float]:
         if kw in combined:
             scores["paper"] += 0.3
 
-    # Tool indicators
-    for kw in TOOL_KEYWORDS:
+    # Tool indicators — generic words are worth less than task-specific ones
+    for kw in TOOL_KEYWORDS_GENERIC:
+        if kw in combined:
+            scores["tool"] += 0.1
+    for kw in TOOL_KEYWORDS_SPECIFIC:
         if kw in combined:
             scores["tool"] += 0.3
+
+    # Relevance gate: the tool bucket may only win if the candidate is
+    # at least LLM/ML-adjacent. Without this, generic software projects
+    # ("a platform for X") flood the report as tools.
+    if scores["tool"] > 0 and not _has_relevance_signal(combined):
+        scores["tool"] = 0.0
 
     # Bonus for "dataset" in repo name
     if "dataset" in name.lower():
@@ -199,8 +276,14 @@ def classify_repo(repo: Dict) -> Tuple[str, float]:
     best_category = max(scores, key=scores.get)
     best_score = scores[best_category]
 
-    # Minimum threshold
-    if best_score < 0.75:
+    # Minimum threshold. The general bar is 0.75 (a dataset/model/paper
+    # needs several signals). A *gated* tool is different: once the
+    # relevance gate has passed, a single task-specific word is enough
+    # evidence for the TOOLS archive ("serving framework for LLMs",
+    # "finetune LLMs", "framework for prompting"). So the tool bucket
+    # gets its own lower bar of 0.3.
+    tool_threshold = 0.3 if best_category == "tool" else 0.75
+    if best_score < tool_threshold:
         return "noise", best_score
 
     return best_category, best_score
@@ -233,6 +316,7 @@ def generate_classification_report(classified: Dict[str, List[Dict]]) -> str:
         if len(repos) > 10:
             lines.append(f"  ... and {len(repos) - 10} more")
     return "\n".join(lines)
+
 
 def load_rejected_candidates(log_path: Path = None) -> Set[str]:
     """Load the persistent rejected-candidates skip-list."""

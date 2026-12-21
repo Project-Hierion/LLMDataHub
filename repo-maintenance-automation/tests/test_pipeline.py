@@ -262,6 +262,68 @@ class TestClassifierSmoke(unittest.TestCase):
         cat, _ = classifier.classify_repo(cand)
         self.assertEqual(cat, "corporate")
 
+    def test_tool_bucket_relevance_gate_rejects_generic_software(self):
+        # The TOOL bucket is not a junk drawer: a repo with no LLM/ML
+        # signal must not be reported as a tool (harvest-22 evidence:
+        # megalinter/linter, franken_node/JS runtime, dbx/DB client,
+        # ehr-risk-framework/clinical stats).
+        for name, desc in [
+            ("megalinter", "MegaLinter analyzes 50 languages, 22 formats, 21 tooling formats, excessive copy-pastes, spelling mistakes and security issues in your repository sources with a GitHub Action, other CI tools or local"),
+            ("franken_node", "Trust-native JavaScript/TypeScript runtime platform built on franken_engine with deterministic compatibility, migration autopilot, extension trust controls, and incident replay."),
+            ("dbx", "A modern database client and SQL editor for developers."),
+            ("ehr-risk-framework", "Clinical risk prediction framework for EHR data with logistic regression."),
+        ]:
+            cand = {"name": name, "full_name": f"someone/{name}", "description": desc, "topics": []}
+            cat, _ = classifier.classify_repo(cand)
+            self.assertNotEqual(cat, "tool", f"{name} should not be classified as tool")
+
+    def test_tool_bucket_accepts_real_llm_tools(self):
+        # Genuine LLM tooling must survive the gate and the tool threshold.
+        for name, desc, topics in [
+            ("sglang", "SGLang is a fast serving framework for large language models and vision language models.", ["llm", "inference"]),
+            ("vllm", "A high-throughput and memory-efficient inference and serving engine for LLMs.", ["llm", "inference-server"]),
+            ("lmdeploy", "LMDeploy is a toolkit for compressing, deploying, and serving LLMs.", ["llm", "inference"]),
+            ("unsloth", "Finetune and train LLMs 30x faster with less memory.", ["llm", "fine-tuning"]),
+            ("dspy", "DSPy: The framework for programming-not prompting-language models", ["llm", "framework"]),
+            ("litellm", "Call 100+ LLM APIs in OpenAI format", ["llm", "openai"]),
+            ("ratel", "The continuous improvement layer for AI agents. Ratel reads every run, finds what breaks, and comes to you with the fix.", []),
+        ]:
+            cand = {"name": name, "full_name": f"x/{name}", "description": desc, "topics": topics}
+            cat, _ = classifier.classify_repo(cand)
+            self.assertEqual(cat, "tool", f"{name} should be classified as tool")
+
+    def test_tool_bucket_requires_relevance_not_just_keywords(self):
+        # Generic software words alone (platform/framework/sdk/api/cli...)
+        # are not enough without a relevance signal.
+        cand = {
+            "name": "some-platform",
+            "full_name": "someone/some-platform",
+            "description": "A platform framework toolkit library sdk api cli dashboard pipeline workflow orchestrator",
+            "topics": [],
+        }
+        cat, _ = classifier.classify_repo(cand)
+        self.assertNotEqual(cat, "tool")
+
+    def test_generic_tool_keywords_deweighted(self):
+        # A repo whose only tool evidence is generic words should not
+        # out-score a repo with one task-specific keyword.
+        generic = {
+            "name": "a",
+            "full_name": "x/a",
+            "description": "platform framework toolkit library sdk api cli dashboard pipeline workflow orchestrator plugin extension harness studio lab server deployer compression",
+            "topics": [],
+        }
+        specific = {
+            "name": "b",
+            "full_name": "x/b",
+            "description": "LLM inference serving engine for large language models",
+            "topics": [],
+        }
+        _, s_generic = classifier.classify_repo(generic)
+        _, s_specific = classifier.classify_repo(specific)
+        self.assertGreater(s_specific, s_generic)
+
+
 
 class TestTableSchemaAlignment(unittest.TestCase):
     """Every row builder must emit exactly as many structural pipes as
