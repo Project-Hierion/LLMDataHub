@@ -2,7 +2,7 @@
 """
 File: validate-autonomy.py
 Tool: LLMDataHub Vault Validator
-Version: 1.1.0
+Version: 1.2.0
 System: Project Hierion / repo-maintenance-automation
 Status: ACTIVE
 License: AGPLv3 with Commons Clause
@@ -23,6 +23,14 @@ Version History:
                        or fixed one-at-a-time with fresh re-scan after
                        each fix (fix mode). H5: MODELS/PAPERS/TOOLS now
                        actually checked; config driven by doc_types.
+  1.2.0 — 2026-12-21 — placeholder-debt visibility: count entries in
+                       REVISED-DESCRIPTIONS.md whose *Revised
+                       description:* is still the *(pending)*
+                       placeholder, and report it. Informational
+                       (does not count as an issue, CI stays green) —
+                       the debt is a content backlog, not a defect;
+                       the validator just refuses to call the file
+                       "clean" without saying how much is pending.
 """
 
 import re
@@ -244,12 +252,26 @@ def check_placeholder_consistency(datasets_path, revised_path, config):
     return issues
 
 
+def check_pending_revisions(revised_path, config):
+    """Count REVISED-DESCRIPTIONS entries still holding the *(pending)*
+    placeholder. Informational: returns (pending, total) — never an issue."""
+    pending_marker = config.get("validation", {}).get("pending_marker", "*(pending)*")
+    try:
+        with open(revised_path, "r", encoding="utf-8") as f:
+            content = f.read()
+    except OSError:
+        return 0, 0
+    entries = re.findall(r"^\*\*(.+?)\*\*\s*$", content, re.MULTILINE)
+    pending = content.count(pending_marker)
+    return pending, len(entries)
+
+
 def run_validation(fix_mode=False, auto_yes=False):
     config = load_config()
     vault_root = Path.cwd()
     all_issues = []
     total_fixes = 0
-    stats = {"files_checked": 0, "issues_found": 0}
+    stats = {"files_checked": 0, "issues_found": 0, "pending_revisions": 0, "revised_entries": 0}
 
     mode_label = "FIX MODE" if fix_mode else "REPORT MODE"
     if auto_yes:
@@ -348,6 +370,17 @@ def run_validation(fix_mode=False, auto_yes=False):
         else:
             print("  \u2705 All entries have placeholders")
 
+        pending, total = check_pending_revisions(revised_path, config)
+        stats["pending_revisions"] = pending
+        stats["revised_entries"] = total
+        if pending:
+            print(f"  \U0001F4DD Revised-description debt: {pending} of {total} entries still *(pending)*")
+            all_issues.append(
+                f"PENDING_REVISIONS (informational): {pending} of {total} REVISED-DESCRIPTIONS entries still *(pending)*"
+            )
+        else:
+            print("  \u2705 All revised descriptions written")
+
     print(f"\n{'='*60}")
     print(f"  \U0001F4CA SUMMARY")
     print(f"  Files checked: {stats['files_checked']}")
@@ -373,6 +406,8 @@ def run_validation(fix_mode=False, auto_yes=False):
             f.write(f"Repo: {vault_root}\n")
             f.write(f"Files checked: {stats['files_checked']}\n")
             f.write(f"Issues found: {stats['issues_found']}\n")
+            if stats.get("revised_entries"):
+                f.write(f"Revised-description debt: {stats.get('pending_revisions', 0)} of {stats['revised_entries']} entries still pending\n")
             if fix_mode:
                 f.write(f"Fixes applied: {total_fixes}\n")
             f.write("\n")
