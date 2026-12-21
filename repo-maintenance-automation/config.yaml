@@ -52,9 +52,6 @@ validation:
   graveyard_marker: "🤑"
   placeholder_marker: "LINK NEEDED"
   placeholder_marker_alt: "[LINK NEEDED]"
-  # REVISED-DESCRIPTIONS.md placeholder whose entry is still awaiting a
-  # written revised description (informational debt count, not an issue)
-  pending_marker: "*(pending)*"
 
   skip_placeholder_patterns:
     - "No open-source hosted datasets currently listed"

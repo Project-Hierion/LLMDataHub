@@ -381,49 +381,5 @@ class TestTableSchemaAlignment(unittest.TestCase):
         self.assertNotIn("★", row)
 
 
-class TestPendingRevisionsCount(unittest.TestCase):
-    """Validator v1.2.0: the *(pending)* debt counter is informational."""
-
-    def _load_va(self):
-        import importlib.util
-        from pathlib import Path
-        here = Path(__file__).resolve().parent
-        for cand in (here.parent / "validate-autonomy.py",
-                     here.parent.parent / "validate-autonomy.py"):
-            if cand.exists():
-                spec = importlib.util.spec_from_file_location("va", cand)
-                mod = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(mod)
-                return mod
-        return None
-
-    def test_pending_count_reports_debt(self):
-        import tempfile
-        va = self._load_va()
-        if va is None:
-            self.skipTest("validate-autonomy.py not found near test rig")
-        with tempfile.TemporaryDirectory() as td:
-            p = Path(td) / "REVISED-DESCRIPTIONS.md"
-            p.write_text(
-                "**A**\n*Original description:* x\n*Revised description:* *(pending)*\n\n"
-                "**B**\n*Original description:* y\n*Revised description:* a real description\n\n"
-            )
-            pending, total = va.check_pending_revisions(p, {"validation": {"pending_marker": "*(pending)*"}})
-            self.assertEqual(pending, 1)
-            self.assertEqual(total, 2)
-
-    def test_pending_count_zero_when_none(self):
-        import tempfile
-        va = self._load_va()
-        if va is None:
-            self.skipTest("validate-autonomy.py not found near test rig")
-        with tempfile.TemporaryDirectory() as td:
-            p = Path(td) / "REVISED-DESCRIPTIONS.md"
-            p.write_text("**A**\n*Original description:* x\n*Revised description:* written\n")
-            pending, total = va.check_pending_revisions(p, {"validation": {"pending_marker": "*(pending)*"}})
-            self.assertEqual(pending, 0)
-            self.assertEqual(total, 1)
-
-
 if __name__ == "__main__":
     unittest.main(verbosity=2)
