@@ -37,6 +37,7 @@
 | Paper title | Authors | Venue | Code Link | Dataset Link | Description |
 |---|---|---|---|---|---|
 | [open-unlearning](https://github.com/locuslab/open-unlearning) | — | — | https://github.com/locuslab/open-unlearning | — | [NeurIPS 2025] The one-stop repository for LLM unlearning |
+| [Awesome-AI4AI](https://github.com/KaiWU5/Awesome-AI4AI) | — | — | https://github.com/KaiWU5/Awesome-AI4AI | — | Updated weekly — until humanity achieves AI4AI. 3233 curated papers across Benchmarks, Harness Design, and Model Desi... |
 
 | *No papers currently listed.* | | | | | |
 
