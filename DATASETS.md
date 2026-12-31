@@ -101,6 +101,7 @@
 | [FineWeb](https://github.com/...?) | — | PT | English | — | High-quality English web dataset from CommonCrawl. ODC-BY. [LINK NEEDED — check repo] |
 | [FineWeb-Edu](https://github.com/...?) | — | PT | English | — | Educational subset of FineWeb. ODC-BY. [LINK NEEDED — check repo] |
 | [Open X-Embodiment / RT-X](https://github.com/...?) | — | VLA | — | 1M+ trajectories | Robot trajectories for vision-language-action pretraining. [LINK NEEDED — check repo] |
+| [lk_datasets](https://github.com/nuuuwan/lk_datasets) | — | Dataset | BibTeX Style | — |  |
 
 ### Datasets Released in 2024
 
