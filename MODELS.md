@@ -41,6 +41,7 @@
 | [halo](https://github.com/whitecircle/halo) | — | LLM | Python | 869★ | Halo is an open-source framework built by White Circle for training large language and multimodal models | [GitHub](https://github.com/whitecircle/halo) |
 | [Project_Chronos](https://github.com/FonaTech/Project_Chronos) | — | LLM | Python | 209★ | ⚡ Zero-Stall MoE Inference via Lookahead Prediction & Async DMA Prefetching. Optimized for SSD I/O with Hybrid MLA+Sl... | [GitHub](https://github.com/FonaTech/Project_Chronos) |
 | [sglang](https://github.com/sgl-project/sglang) | — | LLM | Python | 39371★ | SGLang is a high-performance serving framework for large language models and multimodal models. | [GitHub](https://github.com/sgl-project/sglang) |
+| [LLM-and-Law](https://github.com/Jeryi-Sun/LLM-and-Law) | — | LLM |  | 343★ | This repository is dedicated to summarizing papers related to large language models with the field of law | [GitHub](https://github.com/Jeryi-Sun/LLM-and-Law) |
 
 </details>
 
